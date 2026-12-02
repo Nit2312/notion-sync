@@ -1,0 +1,28 @@
+# macOS / Windows / Editor
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Dependencies & Python
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment / Secrets (never commit tokens or credentials)
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary files
+tmp/
+*.tmp

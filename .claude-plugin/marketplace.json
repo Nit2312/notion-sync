@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "notion-sync",
+  "owner": {
+    "name": "Nit2312"
+  },
+  "metadata": {
+    "description": "Claude Code skills for syncing full conversations to and from your Notion workspace.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "notion-sync",
+      "description": "Save full conversations to Notion (/notion-sync:notion-put) and load saved Notion context back into any chat (/notion-sync:notion-get).",
+      "version": "0.1.0",
+      "source": "./",
+      "license": "MIT",
+      "keywords": [
+        "notion",
+        "mcp",
+        "sync",
+        "notes",
+        "context"
+      ]
+    }
+  ]
+}

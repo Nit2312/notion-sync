@@ -1,0 +1,20 @@
+{
+  "name": "notion-sync",
+  "displayName": "Notion Sync",
+  "version": "0.1.0",
+  "description": "Save full Claude Code conversations into Notion and retrieve saved Notion context back into any session.",
+  "author": {
+    "name": "Nit2312"
+  },
+  "homepage": "https://github.com/Nit2312/notion-sync",
+  "repository": "https://github.com/Nit2312/notion-sync",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "notion",
+    "mcp",
+    "sync",
+    "notes",
+    "context"
+  ]
+}
