@@ -1,10 +1,9 @@
 ---
 name: notion-put
 description: >
-  Push the current chat's full content into Notion (both Chat Log Hub and a
-  topic database or named target). Trigger when the user runs "/notion-put",
-  "/notion-sync:notion-put", or says "put this in Notion", "save this chat to
-  Notion", or "sync this to Notion". Requires Notion MCP tools.
+  Save full chat to Notion (Chat Log Hub + topic DB/page). Trigger on
+  "/notion-put", "/notion-sync:notion-put", "put this in Notion", "save this
+  chat to Notion", or "sync this to Notion".
 ---
 
 # Notion Put

@@ -1,11 +1,9 @@
 ---
 name: notion-get
 description: >
-  Pull data from Notion into the current chat context (from Chat Log Hub by
-  default, or a named page/database/URL). Trigger when the user runs
-  "/notion-get", "/notion-sync:notion-get", or says "get this from Notion",
-  "pull my Notion data in", or "load Notion context here". Requires Notion MCP
-  tools.
+  Load Notion content (Chat Log Hub or named page/DB/URL) into chat. Trigger on
+  "/notion-get", "/notion-sync:notion-get", "get this from Notion", "pull my
+  Notion data in", or "load Notion context".
 ---
 
 # Notion Get

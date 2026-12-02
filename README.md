@@ -12,7 +12,7 @@ Save full Claude conversations into Notion and load saved Notion context back in
 Your data stays strictly in **your own** Notion workspace.
 
 - `notion-sync` bundles **no** credentials, API tokens, workspace IDs, or private data.
-- You authenticate directly to Notion using your own Notion account (via Notion MCP in Claude Code, or **Settings > Connectors** in Claude.ai Web).
+- You authenticate directly to Notion using your own Notion account (via Notion MCP in Claude Code, or **Customize → Connectors** in Claude.ai Web).
 - Installing this plugin or its skills does **not** grant access to, copy, or share the creator's Notion workspace or anyone else's data.
 
 ---
@@ -28,7 +28,7 @@ Both skills are instruction-based skills that rely on Notion's Model Context Pro
   claude mcp add --transport http notion https://mcp.notion.com/mcp
   ```
   Then start Claude Code and run `/mcp` to complete the OAuth sign-in flow and select your Notion workspace.
-- **Claude.ai Web:** Open **Settings > Connectors** (or **Customize > Connectors**), select **Notion**, and sign in to authorize your Notion workspace. Also ensure **Code Execution / Skills** is enabled in **Settings > Capabilities**.
+- **Claude.ai Web:** Open **Customize → Connectors** (or browse the [Notion connector page](https://claude.com/marketplace/connectors/notion)), select **Notion**, and sign in to authorize your Notion workspace. Also ensure **Code execution and file creation** (labeled **Create and edit files** in the updated Settings layout) is enabled in **Settings → Capabilities**.
 
 > If Notion is not connected, both skills will inform you that the Notion connector isn't connected and stop without taking action.
 
@@ -61,9 +61,11 @@ When authorizing the Notion connection:
 
 ---
 
-## Installation
+## Installation (Claude Code)
 
-Choose the installation method that matches your environment — **Claude Code Plugin**, **Claude Code Standalone Skills**, or **Claude.ai Web (`Customize > Skills`)**. All three use the exact same canonical `skills/` instructions.
+In **Claude Code**, you can install via the plugin marketplace (namespaced commands: `/notion-sync:notion-put`, `/notion-sync:notion-get`) or as standalone personal skills (`/notion-put`, `/notion-get`). Both install from the same canonical `skills/` files.
+
+> Looking for **Claude.ai Web**? See [Installation on Claude.ai Web](#installation-on-claudeai-web) below — Claude.ai Web uses the pre-built `.zip` uploads rather than the Claude Code plugin marketplace.
 
 ### Option 1: Claude Code Plugin via Marketplace (Recommended for Claude Code)
 
@@ -114,17 +116,48 @@ To rebuild the standalone ZIP archives from the canonical `skills/` sources:
 ./scripts/package-standalone.sh
 ```
 
-### Option 3: Claude.ai Web (`Customize > Skills`)
+---
 
-You can share or use both skills directly in **Claude.ai** without installing Claude Code or cloning this repository:
+## Installation on Claude.ai Web
 
-1. Download both ZIP packages directly:
+Claude.ai Web does **not** install plugins directly through the Claude Code marketplace. Instead, download the two pre-built ZIP packages (`notion-put.zip` and `notion-get.zip`) and upload them as custom Skills.
+
+### Prerequisites
+
+- **A Claude plan that supports custom Skills:** Custom Skills are available on **Free, Pro, Max, Ultra, Team, and Enterprise** plans (some Team/Enterprise organizations require an admin to enable Skills first). See Anthropic's [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) guide.
+- **Code execution enabled:**
+  - *Individual plans (Free, Pro, Max, Ultra):* Open **Settings → Capabilities** and turn on **Code execution and file creation** (called **Create and edit files** in the updated Settings layout).
+  - *Team / Enterprise plans:* An organization owner must enable **Code execution and file creation** (or **Cloud code execution and file creation**) and **Skills** under **Organization settings → Plugins & skills → Policy**.
+- **Access to a Notion workspace** (as a workspace member able to authorize integrations).
+- **The official Notion connector** connected to **your own** Notion workspace.
+
+### Installation Steps
+
+1. Open the [notion-sync GitHub repository](https://github.com/Nit2312/notion-sync) or download both ZIP packages directly from `dist/`:
    - [Download `notion-put.zip`](https://github.com/Nit2312/notion-sync/raw/main/dist/notion-put.zip)
    - [Download `notion-get.zip`](https://github.com/Nit2312/notion-sync/raw/main/dist/notion-get.zip)
-2. In Claude.ai, confirm **Code Execution / Skills** is enabled under **Settings > Capabilities**.
-3. Connect **Notion** under **Settings > Connectors** using your own Notion account.
-4. Open **Customize > Skills** (or **Settings > Capabilities > Skills**), upload `notion-put.zip` and `notion-get.zip`, and toggle both **on**.
-5. In any chat, invoke `/notion-put` or `/notion-get` (or ask naturally, e.g., *"save this chat to Notion"*).
+2. Open [Claude.ai](https://claude.ai).
+3. Navigate to **Customize → Skills**.
+4. Click **`+`** → **`+ Create skill`** → **`Upload a skill`**, and upload `notion-put.zip`.
+5. Repeat step 4 for `notion-get.zip`.
+6. Toggle **both** `notion-put` and `notion-get` **on** in **Customize → Skills**.
+7. If Notion is not connected yet, open **Customize → Connectors** (see [When to use desktop and web connectors](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors) or the [Notion connector directory](https://claude.com/marketplace/connectors/notion)), select **Notion**, and authorize access to **your own** Notion workspace.
+
+### How to Use
+
+In any Claude.ai Web chat:
+
+- **`/notion-put`** — Save the complete current conversation to **Chat Log Hub** and the relevant topic database in your Notion workspace.
+- **`/notion-get`** — Retrieve previously saved conversation context (or a specific page/database you name) from your Notion workspace.
+
+> **Important:** You must connect your **own** Notion workspace. Installing `notion-sync` does **not** give you access to the maintainer's Notion data, and nobody else can see yours.
+
+### Troubleshooting (Claude.ai Web)
+
+- **Skill upload failures:** Upload the `.zip` files from `dist/` directly without unzipping and re-zipping them—each ZIP must contain a single root folder (`notion-put/SKILL.md` or `notion-get/SKILL.md`), not loose files or an extra outer folder. See Anthropic's [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) guide for ZIP packaging rules.
+- **Skills not appearing or disabled:** Confirm **Code execution and file creation** (**Create and edit files**) is turned on in **Settings → Capabilities**, and verify both skills are toggled **on** in **Customize → Skills**. On Team/Enterprise plans, ask an organization owner to confirm Skills are enabled under **Organization settings → Plugins & skills → Policy**.
+- **Missing Notion connector:** If a skill stops and says the Notion connector isn't connected, open **Customize → Connectors**, add **Notion**, and complete the OAuth sign-in.
+- **Notion authorization or permission errors:** Reconnect Notion in **Customize → Connectors** if your session expired. You must be a full Notion workspace member (workspace guests generally cannot authorize connectors), and on Notion Business/Enterprise plans your workspace admin must allow external AI connectors. See [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [When to use desktop and web connectors](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors) for official setup help.
 
 ---
 
