@@ -1,9 +1,9 @@
 # notion-sync
 
-Save full Claude Code conversations into Notion and load saved Notion context back into any new session.
+Save full Claude conversations into Notion and load saved Notion context back into any new session (works in both **Claude Code** and **Claude.ai Web**).
 
 - **`notion-put`** saves the current conversation into Notion in full (not a summary), logging it to both **Chat Log Hub** and an inferred or named topic database.
-- **`notion-get`** retrieves saved conversation logs (or any named Notion page/database) back into your active Claude Code context.
+- **`notion-get`** retrieves saved conversation logs (or any named Notion page/database) back into your active Claude context.
 
 ---
 
@@ -12,26 +12,25 @@ Save full Claude Code conversations into Notion and load saved Notion context ba
 Your data stays strictly in **your own** Notion workspace.
 
 - `notion-sync` bundles **no** credentials, API tokens, workspace IDs, or private data.
-- You authenticate directly to Notion using your own Notion account via Claude Code's Notion MCP integration.
+- You authenticate directly to Notion using your own Notion account (via Notion MCP in Claude Code, or **Settings > Connectors** in Claude.ai Web).
 - Installing this plugin or its skills does **not** grant access to, copy, or share the creator's Notion workspace or anyone else's data.
 
 ---
 
-## Prerequisites: Notion MCP & Permissions
+## Prerequisites: Notion Connector & Permissions
 
-Both skills are instruction-based skills that rely on Notion's Model Context Protocol (MCP) tools being connected in Claude Code.
+Both skills are instruction-based skills that rely on Notion's Model Context Protocol (MCP) tools being connected in your Claude client.
 
-### 1. Connect the Notion MCP Server
+### 1. Connect Notion
 
-Register Notion's official hosted MCP server in Claude Code:
+- **Claude Code:** Register Notion's official hosted MCP server and authenticate:
+  ```bash
+  claude mcp add --transport http notion https://mcp.notion.com/mcp
+  ```
+  Then start Claude Code and run `/mcp` to complete the OAuth sign-in flow and select your Notion workspace.
+- **Claude.ai Web:** Open **Settings > Connectors** (or **Customize > Connectors**), select **Notion**, and sign in to authorize your Notion workspace. Also ensure **Code Execution / Skills** is enabled in **Settings > Capabilities**.
 
-```bash
-claude mcp add --transport http notion https://mcp.notion.com/mcp
-```
-
-Then start Claude Code and run `/mcp` to complete the OAuth sign-in flow and select your Notion workspace.
-
-> If the Notion MCP server is not connected, both skills will inform you that the Notion connector isn't connected and stop without taking action.
+> If Notion is not connected, both skills will inform you that the Notion connector isn't connected and stop without taking action.
 
 ### 2. Required Notion Permissions
 
@@ -64,9 +63,9 @@ When authorizing the Notion connection:
 
 ## Installation
 
-Choose either the **Claude Code Plugin** installation (namespaced commands: `/notion-sync:notion-put`, `/notion-sync:notion-get`) or the **Standalone Skills** installation (un-namespaced commands: `/notion-put`, `/notion-get`). Both install from the same canonical `skills/` files.
+Choose the installation method that matches your environment — **Claude Code Plugin**, **Claude Code Standalone Skills**, or **Claude.ai Web (`Customize > Skills`)**. All three use the exact same canonical `skills/` instructions.
 
-### Option 1: Claude Code Plugin via Marketplace (Recommended)
+### Option 1: Claude Code Plugin via Marketplace (Recommended for Claude Code)
 
 Installing as a plugin namespaces the slash commands under the plugin name:
 - `/notion-sync:notion-put`
@@ -115,11 +114,23 @@ To rebuild the standalone ZIP archives from the canonical `skills/` sources:
 ./scripts/package-standalone.sh
 ```
 
+### Option 3: Claude.ai Web (`Customize > Skills`)
+
+You can share or use both skills directly in **Claude.ai** without installing Claude Code or cloning this repository:
+
+1. Download both ZIP packages directly:
+   - [Download `notion-put.zip`](https://github.com/Nit2312/notion-sync/raw/main/dist/notion-put.zip)
+   - [Download `notion-get.zip`](https://github.com/Nit2312/notion-sync/raw/main/dist/notion-get.zip)
+2. In Claude.ai, confirm **Code Execution / Skills** is enabled under **Settings > Capabilities**.
+3. Connect **Notion** under **Settings > Connectors** using your own Notion account.
+4. Open **Customize > Skills** (or **Settings > Capabilities > Skills**), upload `notion-put.zip` and `notion-get.zip`, and toggle both **on**.
+5. In any chat, invoke `/notion-put` or `/notion-get` (or ask naturally, e.g., *"save this chat to Notion"*).
+
 ---
 
 ## Example Usage
 
-Depending on your installation method, use either `/notion-sync:notion-put` & `/notion-sync:notion-get` (plugin) or `/notion-put` & `/notion-get` (standalone).
+Depending on your installation method, use either `/notion-sync:notion-put` & `/notion-sync:notion-get` (Claude Code plugin) or `/notion-put` & `/notion-get` (Claude Code standalone or Claude.ai Web).
 
 **Save the current conversation automatically:**
 ```text

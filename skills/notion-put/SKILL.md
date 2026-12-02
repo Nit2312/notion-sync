@@ -19,7 +19,7 @@ In normal runs, infer the topic and write automatically without asking for confi
 2. **Inspect actual tool schemas** before calling any tool. Do not assume exact tool names, parameter formats, subscription-tier features (such as Business-only search filters), whether `parent` is optional on database creation, or whether incremental content append is supported. Do not invent unsupported operations.
 3. **Stop cleanly on errors (no infinite retries):**
    - **Missing connector:** If no Notion MCP tools are available, tell the user the Notion connector isn't connected and stop.
-   - **Authentication failure:** On OAuth/unauthorized errors, tell the user to re-authenticate Notion via `/mcp` and stop.
+   - **Authentication failure:** On OAuth/unauthorized errors, tell the user to re-authenticate Notion (via `/mcp` in Claude Code or **Settings > Connectors** in Claude.ai) and stop.
    - **Permission failure:** On workspace guest, admin restriction, or unshared-target errors, state the exact permission failure and stop without retrying.
    - **Rate limit (`429`):** Pause briefly and retry only the failed call at most 1–2 times. If still throttled, stop and report status.
    - **Payload / validation error:** Adjust to the discovered schema or split into smaller chunks; retry only the uncreated/unwritten item.
